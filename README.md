@@ -29,9 +29,6 @@ const cors = require('cors');
 const app = express();
 const PORT = process.env.PORT || 5000;
 
-app.use(cors());
-app.use(express.json());
-
 let healthcareData = [
     { id: 1, name: "Patient A", age: 30, condition: "Diabetes" },
     { id: 2, name: "Patient B", age: 45, condition: "Hypertension" },
@@ -39,7 +36,7 @@ let healthcareData = [
 ];
 
 app.get('/api/data', (req, res) => {
-    res.json(healthcareData);
+    
 });
 
 app.listen(PORT, () => {
@@ -52,18 +49,7 @@ app.listen(PORT, () => {
 import React, { useEffect, useState } from 'react';
 
 function App() {
-    const [data, setData] = useState([]);
-    const [searchTerm, setSearchTerm] = useState('');
-
-    useEffect(() => {
-        fetch('http://localhost:5000/api/data')
-            .then(response => response.json())
-            .then(data => setData(data));
-    }, []);
-
-    const filteredData = data.filter(item =>
-        item.name.toLowerCase().includes(searchTerm.toLowerCase())
-    );
+    
 
     return (
         <div>
@@ -71,26 +57,8 @@ function App() {
             <input 
                 type="text" 
                 placeholder="Search by name" 
-                onChange={e => setSearchTerm(e.target.value)} 
             />
-            <table>
-                <thead>
-                    <tr>
-                        <th>Name</th>
-                        <th>Age</th>
-                        <th>Condition</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {filteredData.map(item => (
-                        <tr key={item.id}>
-                            <td>{item.name}</td>
-                            <td>{item.age}</td>
-                            <td>{item.condition}</td>
-                        </tr>
-                    ))}
-                </tbody>
-            </table>
+           
         </div>
     );
 }
@@ -122,6 +90,3 @@ No additional sample data is required as the data is hard-coded within the serve
 - Code Quality: Code should be clean and maintainable.
 - Responsiveness and Accessibility: The UI should be user-friendly and accessible.
 - Error Handling: Proper API error handling should be implemented.
-
-## Submission Instructions
-Please submit your completed files in a zip format. Include all necessary files to run the application, ensuring that the structure is maintained.
